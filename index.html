@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Казино-рулетка Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            width: 100%;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎰 Казино-рулетка</h1>
+            <p>Mini App работает!</p>
+        </div>
+        
+        <div class="section">
+            <h2>📋 Команды бота</h2>
+            <ul>
+                <li><strong>/start</strong> - Начать работу</li>
+                <li><strong>/help</strong> - Справка</li>
+                <li><strong>/balance</strong> - Баланс звезд</li>
+                <li><strong>/gifts</strong> - Подарки</li>
+                <li><strong>/spin</strong> - Крутить рулетку</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>💰 Баланс</h2>
+            <button class="button" onclick="showBalance()">Показать баланс</button>
+            <div class="result" id="balanceResult"></div>
+        </div>
+        
+        <div class="section">
+            <h2>🎁 Подарки</h2>
+            <button class="button" onclick="showGifts()">Показать подарки</button>
+            <div class="result" id="giftsResult"></div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Призы</h2>
+            <p>⭐ 1 звезда (40%)</p>
+            <p>⭐⭐⭐ 3 звезды (25%)</p>
+            <p>⭐⭐⭐⭐⭐ 5 звезд (15%)</p>
+            <p>⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ 10 звезд (10%)</p>
+            <p>⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ 20 звезд (7%)</p>
+            <p>⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ 50 звезд (2.5%)</p>
+            <p>🎰 ДЖЕКПОТ! 100 звезд (0.5%)</p>
+        </div>
+        
+        <div class="section">
+            <h2>⚠️ Важно</h2>
+            <p><strong>Рулетка доступна только в чате с ботом!</strong></p>
+            <p>Используйте команду <code>/spin</code> в Telegram.</p>
+        </div>
+    </div>
+    
+    <script>
+        // Проверяем Telegram WebApp
+        let tg = null;
+        if (window.Telegram && window.Telegram.WebApp) {
+            tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+        }
+        
+        function showBalance() {
+            document.getElementById('balanceResult').innerHTML = 
+                '💰 Баланс: 0 звезд<br><small>Используйте /balance в чате</small>';
+        }
+        
+        function showGifts() {
+            document.getElementById('giftsResult').innerHTML = 
+                '🎁 Доступные подарки:<br>• 🎁 Обычный подарок - ⭐ 1 звезда<br>• 🎁 Хороший подарок - ⭐⭐⭐ 3 звезды<br><small>Используйте /gifts в чате</small>';
+        }
+        
+        // Если в Telegram WebApp
+        if (tg) {
+            tg.onEvent('mainButtonClicked', function() {
+                tg.close();
+            });
+        }
+    </script>
+</body>
+</html>
